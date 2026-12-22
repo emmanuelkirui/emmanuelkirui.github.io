@@ -41,7 +41,7 @@
   "name": "EMMANUEL KIPROTICH KIRUI",
   "jobTitle": "IT Professional & Software Developer",
   "description": "I am an IT professional with a background in cybersecurity, cloud technologies, and prompt design in AI. I am passionate about building secure and scalable applications, leveraging my skills in Vertex",
-  "url": "https://creativepulse.42web.io/cps/port_kirui.php?mirror=1797932746533&i=1",
+  "url": "https://creativepulse.42web.io/cps/port_kirui.php?mirror=1797947234752&i=1",
   "email": "emmanuelkirui042@gmail.com",
   "address": {"@type":"PostalAddress","addressCountry":"KE","addressRegion":"Nairobi, Kenya"},
   "knowsAbout": ["Web Development","ICT Support","Google Cloud Platform","Systems Administration","Network Engineering","Cybersecurity","Python","PHP","MySQL","Linux"],
@@ -2077,6 +2077,10 @@ function answer(q){
  var names=function(a,k){return a.map(function(x){return clean(x[k]);}).filter(Boolean);};
  var detail=function(a,fields){return a.map(function(x){return fields.map(function(k){var v=x[k];return Array.isArray(v)?v.join(', '):clean(v);}).filter(Boolean).join(' — ');}).filter(Boolean);};
  if(/^(hi|hello|hey|habari|sasa)\b/.test(s))return 'Hello! I’m Manuraj’s portfolio assistant. I can explain his background, calculate documented experience from the dates shown, and answer questions about every published section: work, duties, skills, projects, services, education, certifications, insights, testimonials, referees and contact.';
+ // Handle everyday date/time questions automatically and keep the answer short.
+ if(/\b(what day|which day|day is it|day today|today'?s day)\b/.test(s)){var nowDay=new Date();return 'Today is '+new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',weekday:'long'}).format(nowDay)+'.';}
+ if(/\b(what('?s| is)? the date|date today|today'?s date|today)\b/.test(s)){var nowDate=new Date();return 'Today is '+new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',day:'numeric',month:'long',year:'numeric'}).format(nowDate)+'.';}
+ if(/\b(what time|current time|time now|time in kenya)\b/.test(s)){var nowTime=new Date();return 'The current time in Kenya is '+new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',hour:'numeric',minute:'2-digit',hour12:true}).format(nowTime)+'.';}
  if(/how many years|years of experience|how long.*experience|total experience|experience.*years/.test(s))return ex.months?'Based on the date ranges published for the roles in this portfolio, '+profile.name+' has approximately '+ex.label+' of documented experience (counting overlapping roles only once). Roles used: '+ex.roles.join('; ')+'. This is calculated from the dates entered in the Experience section, not an independently verified employment record.':'I can’t calculate a reliable total yet because the published Experience entries do not contain recognisable year/date ranges. Add periods such as “Aug 2023 – Nov 2023” to the admin Experience section.';
  // Answer narrow contact requests with only the requested field.
  if(/\b(phone|telephone|mobile|cell)( number| no\.?| contact)?\b/.test(s))return profile.phone?'Phone: '+profile.phone:'A phone number is not currently published.';
